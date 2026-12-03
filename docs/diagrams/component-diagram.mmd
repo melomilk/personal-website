@@ -1,0 +1,43 @@
+%% Component diagram - static multilingual site on InfinityFree
+flowchart LR
+    V(["Visitor's browser"])
+
+    subgraph HOST["InfinityFree hosting - htdocs (HTTPS)"]
+        HT[".htaccess<br/>HTTP to HTTPS redirect, 404 rule"]
+
+        subgraph PAGES["HTML pages"]
+            PG["index, education, learning,<br/>projects, activities, plans,<br/>contact, privacy, 404"]
+        end
+
+        subgraph JS["JavaScript modules"]
+            I18N["i18n.js<br/>detect, load, apply language"]
+            NAV["nav.js<br/>mobile menu, active link"]
+            FORM["contact.js<br/>validation, submit"]
+        end
+
+        subgraph LANG["Translation files"]
+            KK["i18n/kk.json"]
+            RU["i18n/ru.json"]
+            EN["i18n/en.json"]
+        end
+
+        CSS["css/style.css"]
+        IMG["img/*.webp"]
+    end
+
+    FS[("Formspree<br/>form service")]
+    LSTORE[("localStorage<br/>saved language")]
+
+    V -->|HTTPS request| HT
+    HT --> PAGES
+    PAGES --> CSS
+    PAGES --> IMG
+    PAGES --> I18N
+    PAGES --> NAV
+    PAGES --> FORM
+    I18N --> KK
+    I18N --> RU
+    I18N --> EN
+    I18N <--> LSTORE
+    FORM -->|messages in current language| I18N
+    FORM -->|POST name, email, message| FS

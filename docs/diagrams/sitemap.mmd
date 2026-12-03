@@ -1,0 +1,14 @@
+%% Sitemap - Milana Pak personal website (TSIS #01)
+flowchart TD
+    H["Home<br/>index.html"]
+    H --> E["Education<br/>education.html"]
+    H --> L["Learning<br/>learning.html"]
+    H --> P["Projects<br/>projects.html"]
+    H --> A["Activities<br/>activities.html"]
+    H --> F["Plans<br/>plans.html"]
+    H --> C["Contact<br/>contact.html"]
+    H -.footer link.-> PR["Privacy<br/>privacy.html"]
+    NF["404 page<br/>404.html"] -.link back.-> H
+
+    LS{{"Language switcher on every page<br/>?lang=kk | ru | en"}}
+    LS -.- H

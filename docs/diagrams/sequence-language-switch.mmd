@@ -1,0 +1,34 @@
+%% Sequence diagram - loading a page and switching language (FR-02, FR-03, FR-04, NFR-10)
+sequenceDiagram
+    actor V as Visitor
+    participant B as Browser (page HTML)
+    participant I as i18n.js
+    participant S as localStorage
+    participant H as InfinityFree server
+
+    V->>B: Opens /education.html
+    B->>H: GET /education.html over HTTPS
+    H-->>B: HTML with English fallback text, CSS, JS
+    B->>I: init()
+    I->>I: Read ?lang= from URL
+    alt No lang in URL
+        I->>S: getItem("lang")
+        S-->>I: Saved language or null
+    end
+    I->>I: Pick language: URL, then saved, then browser, then "en"
+    I->>H: GET /i18n/{lang}.json
+    alt Translation file loaded
+        H-->>I: Translations
+        I->>B: Fill every [data-i18n] element, set html lang, title, meta description
+    else File fails to load
+        I->>B: Keep English fallback text
+    end
+
+    V->>B: Clicks "РУС" in the switcher
+    B->>I: setLanguage("ru")
+    I->>S: setItem("lang", "ru")
+    I->>B: Update URL to ?lang=ru (same page, no reload)
+    I->>H: GET /i18n/ru.json
+    H-->>I: Translations
+    I->>B: Replace text, set html lang="ru"
+    B-->>V: Same page, now in Russian
