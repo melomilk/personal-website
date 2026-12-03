@@ -64,7 +64,7 @@ body {
   line-height: 1.6;
 }
 img { max-width: 100%; height: auto; display: block; }
-h1, h2, h3 { line-height: 1.2; margin: 0 0 0.6em; }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 0.6em; overflow-wrap: anywhere; hyphens: auto; }
 h1 { font-size: clamp(2rem, 5vw, 2.75rem); font-weight: 700; }
 h2 { font-size: clamp(1.4rem, 3.5vw, 1.75rem); font-weight: 700; }
 h3 { font-size: 1.05rem; font-weight: 600; }
@@ -276,4 +276,14 @@ html:not(.js) .site-nav { display: block; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* Small phones: the menu button shows only its icon so the header fits on one row.
+   The word "Menu" stays available to screen readers. */
+@media (max-width: 479px) {
+  .nav-toggle { padding: 8px 10px; }
+  .nav-toggle-label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .logo { font-size: 1.6rem; }
 }
