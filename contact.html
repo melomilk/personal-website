@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'">
+  <title data-i18n="meta.contact.title">Contact - Milana Pak</title>
+  <meta name="description" content="Send a message to Milana Pak." data-i18n-attr="content:meta.contact.desc">
+  <meta name="theme-color" content="#050507">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/nav.js" defer></script>
+  <script src="assets/js/contact.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Milana Pak, go to home page" data-i18n-attr="aria-label:logo.label">Milana Pak</a>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-i18n-attr="aria-label:nav.label">
+        <ul>
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="education.html" data-i18n="nav.education">Education</a></li>
+          <li><a href="learning.html" data-i18n="nav.learning">Learning</a></li>
+          <li><a href="projects.html" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="activities.html" data-i18n="nav.activities">Activities</a></li>
+          <li><a href="plans.html" data-i18n="nav.plans">Plans</a></li>
+          <li><a href="contact.html" aria-current="page" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Choose language" data-i18n-attr="aria-label:lang.label">
+        <a href="?lang=kk" data-lang="kk" lang="kk" hreflang="kk">ҚАЗ</a>
+        <a href="?lang=ru" data-lang="ru" lang="ru" hreflang="ru">РУС</a>
+        <a href="?lang=en" data-lang="en" lang="en" hreflang="en">ENG</a>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span data-i18n="nav.menu">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section container page-head narrow">
+      <h1 data-i18n="contact.title">Contact</h1>
+      <p class="lead" data-i18n="contact.intro">The easiest way to reach me is this form. Your message goes to my email. I do not publish my phone number or address.</p>
+    </section>
+    <section class="section container contact-layout">
+      <form id="contact-form" class="contact-form card" action="https://formspree.io/f/REPLACE_WITH_FORM_ID" method="POST" novalidate>
+        <p class="form-note" data-i18n="contact.required">All fields are required.</p>
+          <div class="field">
+            <label for="cf-name" data-i18n="contact.name">Your name</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="cf-name-err">
+            <p id="cf-name-err" class="field-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="cf-email" data-i18n="contact.email">Your email</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="cf-email-err">
+            <p id="cf-email-err" class="field-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="cf-message" data-i18n="contact.message">Message</label>
+            <textarea id="cf-message" name="message" rows="6" maxlength="2000" required aria-describedby="cf-message-err"></textarea>
+            <p id="cf-message-err" class="field-error" hidden></p>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="cf-gotcha">Leave this field empty</label>
+            <input id="cf-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="btn btn-primary" type="submit" data-i18n="contact.send">Send message</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+          <div hidden>
+            <span data-i18n="contact.err.name">Please enter your name (2 to 100 characters).</span>
+            <span data-i18n="contact.err.email">Please enter a valid email address, for example name@example.com.</span>
+            <span data-i18n="contact.err.message">Please write a message of 10 to 2000 characters.</span>
+            <span data-i18n="contact.sending">Sending...</span>
+            <span data-i18n="contact.ok">Thank you! Your message was sent. I will reply by email.</span>
+            <span data-i18n="contact.fail">Sorry, the message could not be sent. Please try again later or reach me on GitHub.</span>
+          </div>
+      </form>
+      <aside class="card contact-side">
+        <h2 data-i18n="contact.other">Other links</h2>
+        <ul class="link-list">
+          <li><a href="https://github.com/melomilk" target="_blank" rel="noopener noreferrer" data-i18n="contact.github">GitHub: melomilk</a></li>
+          <li><a href="privacy.html" data-i18n="contact.privacy">How your message is handled: privacy statement</a></li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">© 2026 Milana Pak</span>
+      <a href="privacy.html" data-i18n="footer.privacy">Privacy</a>
+      <a href="https://github.com/melomilk" target="_blank" rel="noopener noreferrer" data-i18n="footer.github">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
