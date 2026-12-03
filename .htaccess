@@ -1,0 +1,20 @@
+# Apache settings for InfinityFree (upload this file together with the site into htdocs).
+
+# Always serve the site over HTTPS (NFR-05).
+# Both conditions must be true, so the rule cannot loop behind a proxy.
+# Turn this on only after the free SSL certificate is active, otherwise the site will not open.
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Custom page for missing URLs (FR-12).
+ErrorDocument 404 /404.html
+
+# UTF-8 for every text file, so Kazakh and Russian letters display correctly (NFR-09).
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .css .js .json
+AddType application/json .json
+
+# Do not list folder contents.
+Options -Indexes
