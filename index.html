@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'">
+  <title data-i18n="meta.home.title">Milana Pak - Information Systems student at KBTU</title>
+  <meta name="description" content="Personal website of Milana Pak, a third-year Information Systems student at KBTU who works on multilingual NLP and AI safety." data-i18n-attr="content:meta.home.desc">
+  <meta name="theme-color" content="#050507">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/nav.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Milana Pak, go to home page" data-i18n-attr="aria-label:logo.label">Milana Pak</a>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-i18n-attr="aria-label:nav.label">
+        <ul>
+          <li><a href="index.html" aria-current="page" data-i18n="nav.home">Home</a></li>
+          <li><a href="education.html" data-i18n="nav.education">Education</a></li>
+          <li><a href="learning.html" data-i18n="nav.learning">Learning</a></li>
+          <li><a href="projects.html" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="activities.html" data-i18n="nav.activities">Activities</a></li>
+          <li><a href="plans.html" data-i18n="nav.plans">Plans</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Choose language" data-i18n-attr="aria-label:lang.label">
+        <a href="?lang=kk" data-lang="kk" lang="kk" hreflang="kk">ҚАЗ</a>
+        <a href="?lang=ru" data-lang="ru" lang="ru" hreflang="ru">РУС</a>
+        <a href="?lang=en" data-lang="en" lang="en" hreflang="en">ENG</a>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span data-i18n="nav.menu">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container">
+      <div class="hero-text reveal">
+        <h1 data-i18n="home.hello">Hi, I'm Milana</h1>
+        <p class="lead" data-i18n="home.p1">I'm a third-year Information Systems student at Kazakh-British Technical University (KBTU) in Almaty.</p>
+        <p data-i18n="home.p2">My research is about how AI models behave in languages other than English, especially Kazakh: when they make things up, how confident they are, and whether they treat people fairly.</p>
+        <p data-i18n="home.p3">In 2026 I published two conference papers: one on classifying land cover in the Kazakh steppes from satellite data, and one on gamification and motivation.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="projects.html" data-i18n="home.cta.projects">See my projects</a>
+          <a class="btn btn-ghost" href="contact.html" data-i18n="home.cta.contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="hero-media reveal">
+        <svg class="sparkles" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+          <path d="M40 60h20M50 50v20" /><circle cx="355" cy="70" r="9" /><path d="M330 330h24M342 318v24" />
+          <circle cx="30" cy="300" r="5" class="fill" /><path d="M372 190l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" class="fill" />
+        </svg>
+        <img class="portrait" src="assets/img/milana-portrait.webp" width="720" height="900" alt="Milana smiling in a city bus, wearing glasses" data-i18n-attr="alt:home.photo.alt" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="areas-title">
+      <h2 id="areas-title" data-i18n="home.areas.title">What I work on</h2>
+      <div class="card-grid">
+        <article class="card reveal">
+          <h3 data-i18n="home.area1.title">Multilingual NLP</h3>
+          <p data-i18n="home.area1.text">How language models handle Kazakh and other low-resource languages.</p>
+          <ul class="tags"><li>Python</li><li>BERTopic</li><li>LDA</li></ul>
+        </article>
+        <article class="card reveal">
+          <h3 data-i18n="home.area2.title">AI safety</h3>
+          <p data-i18n="home.area2.text">Hallucination, model confidence and fairness across languages.</p>
+          <ul class="tags"><li>LLM</li><li>Python</li></ul>
+        </article>
+        <article class="card reveal">
+          <h3 data-i18n="home.area3.title">Machine learning for remote sensing</h3>
+          <p data-i18n="home.area3.text">Classifying land cover in the steppes of Kazakhstan from Sentinel-2 satellite data.</p>
+          <ul class="tags"><li>Sentinel-2</li><li>Google Earth Engine</li><li>XGBoost</li><li>SHAP</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="highlights-title">
+      <h2 id="highlights-title" data-i18n="home.highlights.title">Highlights</h2>
+      <ol class="timeline">
+        <li class="timeline-item reveal">
+          <span class="timeline-badge">2026</span>
+          <div class="card">
+            <h3 data-i18n="home.h1.title">Paper at AIST 2026</h3>
+            <p class="card-org" data-i18n="home.h1.org">Springer CCIS</p>
+            <p data-i18n="home.h1.text">Presented my land cover classification study at the 13th AIST conference in Astana.</p>
+          </div>
+        </li>
+        <li class="timeline-item reveal">
+          <span class="timeline-badge">2026</span>
+          <div class="card">
+            <h3 data-i18n="home.h2.title">Paper at DiGRA Central Asia 2026</h3>
+            <p class="card-org" data-i18n="home.h2.org">KBTU GameLab</p>
+            <p data-i18n="home.h2.text">Published a study on how gamification rewards shape motivation.</p>
+          </div>
+        </li>
+        <li class="timeline-item reveal">
+          <span class="timeline-badge">2026</span>
+          <div class="card">
+            <h3 data-i18n="home.h3.title">Computer Vision Intern</h3>
+            <p class="card-org" data-i18n="home.h3.org">MatrixAE</p>
+            <p data-i18n="home.h3.text">Built vehicle detection pipelines with YOLO and RF-DETR.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">© 2026 Milana Pak</span>
+      <a href="privacy.html" data-i18n="footer.privacy">Privacy</a>
+      <a href="https://github.com/melomilk" target="_blank" rel="noopener noreferrer" data-i18n="footer.github">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
