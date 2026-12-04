@@ -18,6 +18,7 @@ Out of scope: login or private areas, blog, analytics, any paid service.
 python3 -m http.server 8000          # run locally
 node tools/i18n-sync.mjs check       # must pass before every commit
 node tools/i18n-sync.mjs fill        # after changing i18n/en.json
+node tools/contrast-check.mjs        # after changing any color in style.css
 ```
 
 ## Conventions

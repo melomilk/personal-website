@@ -12,7 +12,7 @@ research projects, activities and future plans. Built for TSIS #01 with an AI co
 | Part | Choice | Why |
 | --- | --- | --- |
 | Pages | Static HTML5, one file per page | Uploads straight to InfinityFree `htdocs`, no build step |
-| Styles | One CSS file, no framework | Small, easy to explain, full control over the dark theme |
+| Styles | One CSS file, no framework | Small, easy to explain, full control over the pastel theme |
 | Languages | `i18n/kk.json`, `ru.json`, `en.json` + `assets/js/i18n.js` | All text in one place per language (NFR-07) |
 | Contact form | Formspree (free plan) | InfinityFree free hosting cannot send email from PHP |
 | Fonts | Inter, Caveat (self-hosted, SIL OFL 1.1) | No requests to Google, full Kazakh Cyrillic support |
@@ -59,6 +59,9 @@ node tools/i18n-sync.mjs check
 
 # after editing i18n/en.json, copy the new English text into the HTML pages
 node tools/i18n-sync.mjs fill
+
+# check that all text colors meet WCAG AA contrast (4.5:1)
+node tools/contrast-check.mjs
 ```
 
 ## How to change content
