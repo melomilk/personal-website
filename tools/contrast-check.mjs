@@ -8,7 +8,18 @@ import { fileURLToPath } from 'node:url';
 
 const css = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'assets/css/style.css'), 'utf8');
 const vars = Object.fromEntries([...css.matchAll(/--([a-z0-9-]+):\s*(#[0-9a-f]{6})/gi)].map((m) => [m[1], m[2]]));
-const color = (name) => (name.startsWith('#') ? name : vars[name]);
+// 'mix:a:b:0.3' = color b laid over color a at 30 % (used for text on top of the aura blobs).
+function mix(a, b, t) {
+  const ch = (h, i) => parseInt(h.slice(i, i + 2), 16);
+  return '#' + [1, 3, 5].map((i) => Math.round(ch(a, i) * (1 - t) + ch(b, i) * t).toString(16).padStart(2, '0')).join('');
+}
+const color = (name) => {
+  if (name.startsWith('mix:')) {
+    const [, a, b, t] = name.split(':');
+    return mix(color(a), color(b), Number(t));
+  }
+  return name.startsWith('#') ? name : vars[name];
+};
 
 function luminance(hex) {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
@@ -21,6 +32,7 @@ const ratio = (a, b) => {
 };
 
 // [text color, background, where it is used, minimum ratio]
+const BLOB = 'mix:bg:aura-blue:0.35'; // strongest blob in aura.svg (opacity 0.30) plus a safety margin
 const pairs = [
   ['text', 'bg', 'body text on page', 4.5],
   ['muted', 'bg', 'paragraphs on page', 4.5],
@@ -29,12 +41,16 @@ const pairs = [
   ['accent', 'bg', 'links, logo, active menu item', 4.5],
   ['accent', 'surface', 'organisation lines in cards', 4.5],
   ['#ffffff', 'accent-strong', 'buttons, year badges, active language', 4.5],
-  ['text', 'mint-soft', 'tags and footer text', 4.5],
-  ['muted', 'mint-soft', 'footer copyright', 4.5],
-  ['accent', 'mint-soft', 'footer links', 4.5],
+  ['#ffffff', 'accent-hover', 'buttons on hover', 4.5],
+  ['text', 'sky-soft', 'tags and footer text', 4.5],
+  ['muted', 'sky-soft', 'footer copyright', 4.5],
+  ['accent', 'sky-soft', 'footer links', 4.5],
   ['text', 'surface-2', 'text typed in form fields', 4.5],
   ['error', 'surface', 'form error messages', 4.5],
   ['ok', 'surface', 'form success message', 4.5],
+  ['text', BLOB, 'headings over the blue blob', 4.5],
+  ['muted', BLOB, 'paragraphs over the blue blob', 4.5],
+  ['accent', BLOB, 'links over the blue blob', 4.5],
 ];
 
 let failed = 0;

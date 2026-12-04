@@ -12,10 +12,10 @@ research projects, activities and future plans. Built for TSIS #01 with an AI co
 | Part | Choice | Why |
 | --- | --- | --- |
 | Pages | Static HTML5, one file per page | Uploads straight to InfinityFree `htdocs`, no build step |
-| Styles | One CSS file, no framework | Small, easy to explain, full control over the pastel theme |
+| Styles | One CSS file, no framework, aura background from three small SVG files | Small, easy to explain, full control over the theme |
 | Languages | `i18n/kk.json`, `ru.json`, `en.json` + `assets/js/i18n.js` | All text in one place per language (NFR-07) |
 | Contact form | Formspree (free plan) | InfinityFree free hosting cannot send email from PHP |
-| Fonts | Inter, Caveat (self-hosted, SIL OFL 1.1) | No requests to Google, full Kazakh Cyrillic support |
+| Fonts | Cormorant Garamond, Raleway (self-hosted, SIL OFL 1.1) | No requests to Google, full Kazakh Cyrillic support |
 
 ## Folder structure
 
@@ -29,8 +29,8 @@ research projects, activities and future plans. Built for TSIS #01 with an AI co
 │   ├── js/i18n.js         language detection, loading and switching
 │   ├── js/nav.js          mobile menu and reveal animation
 │   ├── js/contact.js      form validation and sending
-│   ├── img/               photos (WebP, location data removed) and favicon
-│   └── fonts/             Inter and Caveat + their licenses
+│   ├── img/               photos (WebP, no location data), favicon, aura background SVGs
+│   └── fonts/             Cormorant Garamond and Raleway + their licenses
 ├── i18n/                  en.json, ru.json, kk.json (same keys in all three)
 ├── tools/i18n-sync.mjs    checks translations and fills English fallback text
 └── docs/                  requirements, diagrams (Mermaid), wireframes, test evidence

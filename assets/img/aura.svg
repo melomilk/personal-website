@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">
+  <!-- Aura background for milanapak.free.nf: blurred star shapes. Drawn for this site, MIT. -->
+  <defs><filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="38"/></filter></defs>
+  <g filter="url(#b)">
+    <polygon points="130,-16 203,97 335,75 250,178 311,297 187,248 93,344 101,210 -19,150 111,116" fill="#3b5bdb" opacity="0.30"/>
+    <polygon points="822,72 856,232 1017,260 875,342 898,503 777,394 630,465 696,316 583,199 745,216" fill="#5cc8f0" opacity="0.34"/>
+    <ellipse cx="200" cy="700" rx="170" ry="90" fill="#f7d154" opacity="0.30" transform="rotate(-25 200 700)"/>
+    <polygon points="358,560 358,681 470,726 355,763 347,883 276,786 159,815 230,718 166,615 281,653" fill="#7cc6e8" opacity="0.28"/>
+    <polygon points="689,601 789,730 946,685 855,820 946,955 789,910 689,1039 683,876 530,820 683,764" fill="#f7c35a" opacity="0.34"/>
+    <circle cx="860" cy="880" r="120" fill="#f5a07a" opacity="0.28"/>
+  </g>
+</svg>
