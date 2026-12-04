@@ -36,10 +36,10 @@ Decided by Milana Pak. See the T7 section of the report for reasons.
 
 | ID | Decision | Reason and evidence |
 | --- | --- | --- |
-| R-01 | | |
-| R-02 | | |
-| R-03 | | |
-| R-04 | | |
-| R-05 | | |
-| R-06 | | |
-| R-07 | | |
+| R-01 | Accepted | A missed page would break NFR-02. `tools/build-pages.py` now regenerates all 9 pages; running it reproduced the existing HTML byte for byte (no diff). |
+| R-02 | Accepted | Reviewers may print or save the site as PDF. Retest: 0 hidden blocks in print mode on 8 pages x 3 languages; printed PDF of Home (kk) checked visually. |
+| R-03 | Accepted | Small, but it breaks FR-03 (all messages in the current language). Retest: button reads "Отправка..." and "Жіберілуде..." while sending after switching language. |
+| R-04 | Accepted | Placeholder text and broken links count against T4 cleanup. README now shows the live URL; the missing traceability link now points to the report. |
+| R-05 | Corrected | Accepted the goal, changed the fix: headers are wrapped in `<IfModule mod_headers.c>` so the free host cannot fail with error 500 just because the module is missing, and I check the live site after uploading. If it still returns 500, the block is removed and the risk accepted. |
+| R-06 | Rejected | Lighthouse already scores 100 (Performance) on all three tested pages, and I am still correcting translations this week. With caching, returning visitors could see outdated Kazakh or Russian text, which is worse than a few milliseconds. |
+| R-07 | Accepted (no code change) | These are manual checks on the live site; they are my remaining to-do before submission. |
