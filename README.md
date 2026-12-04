@@ -73,7 +73,7 @@ node tools/contrast-check.mjs
 ## Deployment (InfinityFree)
 
 1. Create a free InfinityFree account and a free subdomain.
-2. In the contact page, replace `REPLACE_WITH_FORM_ID` in the form `action` with your Formspree form ID.
+2. The contact form sends to Formspree form `mkjbwqjp` (set in the form `action` in `contact.html`).
 3. Upload these files and folders into `htdocs` with the File Manager or FTP:
    all `.html` files, `.htaccess`, `assets/`, `i18n/`.
    Do not upload `docs/`, `tools/`, `README.md` or `AGENTS.md`.
