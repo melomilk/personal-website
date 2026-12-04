@@ -63,10 +63,13 @@ async function open(page, url) {
         }
       }
     }
+    // Ask the server every time: with the cache on, a repeat run gets 304 (Not Modified) instead of 200.
+    await page.setCacheEnabled(false);
     for (const url of internal) {
       const res = await page.goto(url.replace(/^\//, BASE), { waitUntil: 'domcontentloaded' });
       if (!res || res.status() !== 200) problems.push(`internal link ${url} returned ${res && res.status()}`);
     }
+    await page.setCacheEnabled(true);
     record('T-06', 'Links work; external links open in a new tab with rel="noopener"', problems.length === 0,
       problems.length ? problems.join('; ')
         : `${internal.size} internal URLs return 200; ${external.size} external links (${[...external].join(', ')}) use target="_blank" and rel="noopener noreferrer". External targets checked separately (see report).`);

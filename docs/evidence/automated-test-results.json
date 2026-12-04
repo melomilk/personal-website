@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-04T08:07:30.743Z",
+  "date": "2026-12-04T08:16:52.400Z",
   "base": "http://127.0.0.1:8123/",
   "results": [
     {
@@ -23,8 +23,8 @@
     {
       "id": "T-15",
       "name": "axe-core WCAG 2.1 A/AA + best practices: no violations; every image has translated alt text",
-      "pass": false,
-      "details": "24 issue(s): index (kk): label-content-name-mismatch [serious] x1 e.g. .logo; education (kk): heading-order [moderate] x1 e.g. h3[data-i18n=\"edu.kbtu.title\"]; education (kk): label-content-name-mismatch [serious] x1 e.g. .logo; learning (kk): heading-order [moderate] x1 e.g. h3[data-i18n=\"learn.calc1.title\"]; learning (kk): label-content-name-mismatch [serious] x1 e.g. .logo; projects (kk): label-content-name-mismatch [serious] x1 e.g. .logo; activities (kk): label-content-name-mismatch [serious] x1 e.g. .logo; plans (kk): label-content-name-mismatch [serious] x1 e.g. .logo; contact (kk): label-content-name-mismatch [serious] x1 e.g. .logo; privacy (kk): label-content-name-mismatch [serious] x1 e.g. .logo; 404 (kk): label-content-name-mismatch [serious] x1 e.g. .logo; index (ru): label-content-name-mismatch [serious] x1 e.g. .logo ..."
+      "pass": true,
+      "details": "27 page scans (9 pages x 3 languages), 0 violations; all images have alt text matching the current language"
     },
     {
       "id": "T-18",

@@ -103,7 +103,8 @@ img { max-width: 100%; height: auto; display: block; }
 h1, h2, h3 { font-family: var(--font-head); line-height: 1.15; margin: 0 0 0.6em; overflow-wrap: anywhere; hyphens: auto; }
 h1 { font-size: clamp(2.4rem, 6vw, 3.4rem); font-weight: 600; letter-spacing: -0.01em; }
 h2 { font-size: clamp(1.7rem, 4vw, 2.2rem); font-weight: 600; }
-h3 { font-size: 1.35rem; font-weight: 600; }
+h3, h2.card-title { font-size: 1.35rem; font-weight: 600; }
+/* Card titles that are h2 for correct heading order (D-06) look the same as h3 card titles. */
 p { margin: 0 0 1em; color: var(--muted); }
 a { color: var(--accent); }
 a:hover { color: var(--accent-hover); }
