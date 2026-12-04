@@ -4,7 +4,8 @@ A personal website in **Kazakh, Russian and English** that presents my education
 research projects, activities and future plans. Built for TSIS #01 with an AI coding assistant
 (Claude, claude.ai) and hosted on InfinityFree.
 
-- Live site: `https://<your-subdomain>/` (fill in after deployment, also in `04_Demo.txt`)
+- Live site: https://milanapak.free.nf
+- Repository: https://github.com/melomilk/personal-website
 - Pages: Home, Education, Learning, Projects, Activities, Plans, Contact, Privacy, 404
 
 ## Tech stack
@@ -32,7 +33,8 @@ research projects, activities and future plans. Built for TSIS #01 with an AI co
 │   ├── img/               photos (WebP, no location data), favicon, aura background SVGs
 │   └── fonts/             Cormorant Garamond and Raleway + their licenses
 ├── i18n/                  en.json, ru.json, kk.json (same keys in all three)
-├── tools/i18n-sync.mjs    checks translations and fills English fallback text
+├── tools/                build-pages.py (page template), i18n-sync.mjs (translations), contrast-check.mjs
+├── tests/                automated tests (puppeteer, axe-core) and Lighthouse
 └── docs/                  requirements, diagrams (Mermaid), wireframes, test evidence
 ```
 
@@ -68,6 +70,11 @@ npm install --prefix tests
 node tests/automated-tests.cjs
 node tests/lighthouse.mjs
 ```
+
+## How to change the menu, header or footer
+
+Edit `tools/build-pages.py`, then run `python3 tools/build-pages.py`, `node tools/i18n-sync.mjs fill` and `check`.
+Never edit the header or footer in one HTML file only.
 
 ## How to change content
 

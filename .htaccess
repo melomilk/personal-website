@@ -18,3 +18,11 @@ AddType application/json .json
 
 # Do not list folder contents.
 Options -Indexes
+
+# Security headers (review R-05). Inside IfModule so the lines are skipped if mod_headers is missing.
+# If the site ever shows "500 Internal Server Error" after uploading this file, delete this block.
+<IfModule mod_headers.c>
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

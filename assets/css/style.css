@@ -326,3 +326,12 @@ html:not(.js) .site-nav { display: block; }
   }
   .logo { font-size: 1.5rem; }
 }
+
+/* Printing or saving as PDF: show every block, even if it was never scrolled into view (review R-02). */
+@media print {
+  .reveal, .reveal-ready .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  body::before, body::after { display: none; }
+  .site-header { position: static; backdrop-filter: none; }
+  .nav-toggle, .lang-switch, .skip-link, .sparkles { display: none; }
+  .site-nav { display: block; }
+}

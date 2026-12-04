@@ -1,7 +1,7 @@
 # Requirements baseline (T1)
 
-Full version with backlog and checkpoint log: see 01_Report.pdf. IDs are stable; tests in
-`docs/traceability.md` refer to them.
+Full version with backlog and checkpoint log: see 01_Report.pdf. IDs are stable; the traceability table
+(acceptance criterion -> test -> result) is in 01_Report.pdf, section T6. Raw automated results: `docs/evidence/`.
 
 ## Functional requirements
 | ID | Requirement |

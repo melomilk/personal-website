@@ -55,11 +55,15 @@
     }
   }
 
+  var sending = false;
+
   // When the language changes, re-translate any message that is currently visible.
+  // i18n.js has just reset the button to "Send"; while a message is still sending it must say "Sending..." (review R-03).
   document.addEventListener('i18n:change', function () {
     form.querySelectorAll('[data-msg]').forEach(function (el) {
       el.textContent = t(el.dataset.msg);
     });
+    if (sending) button.textContent = t('contact.sending');
   });
 
   RULES.forEach(function (rule) {
@@ -94,6 +98,7 @@
       return;
     }
 
+    sending = true;
     button.disabled = true;
     button.textContent = t('contact.sending');
 
@@ -112,6 +117,7 @@
         setStatus('contact.fail', 'error');
       })
       .then(function () {
+        sending = false;
         button.disabled = false;
         button.textContent = t('contact.send');
       });
