@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-04T08:08:05.100Z",
+  "base": "http://127.0.0.1:8123/",
+  "rows": [
+    {
+      "page": "index.html?lang=kk",
+      "performance": 96,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "2.9 s",
+      "cls": "0",
+      "failedA11y": [
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "page": "projects.html?lang=ru",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "1.9 s",
+      "cls": "0",
+      "failedA11y": [
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "page": "contact.html?lang=en",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.9 s",
+      "cls": "0",
+      "failedA11y": []
+    }
+  ]
+}

@@ -62,6 +62,11 @@ node tools/i18n-sync.mjs fill
 
 # check that all text colors meet WCAG AA contrast (4.5:1)
 node tools/contrast-check.mjs
+
+# automated tests T-06, T-09, T-11, T-15, T-18 and Lighthouse T-16 (needs the local server above)
+npm install --prefix tests
+node tests/automated-tests.cjs
+node tests/lighthouse.mjs
 ```
 
 ## How to change content

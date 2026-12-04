@@ -1,0 +1,10 @@
+{
+  "name": "milana-pak-website-tests",
+  "private": true,
+  "description": "Automated checks for TSIS #01 (T6). The website itself has no dependencies.",
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "lighthouse": "13.7.0",
+    "puppeteer": "*"
+  }
+}

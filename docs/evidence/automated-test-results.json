@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-04T08:07:30.743Z",
+  "base": "http://127.0.0.1:8123/",
+  "results": [
+    {
+      "id": "T-06",
+      "name": "Links work; external links open in a new tab with rel=\"noopener\"",
+      "pass": true,
+      "details": "8 internal URLs return 200; 2 external links (https://github.com/melomilk, https://github.com/melomilk/kazakh-steppes) use target=\"_blank\" and rel=\"noopener noreferrer\". External targets checked separately (see report)."
+    },
+    {
+      "id": "T-09",
+      "name": "Form: translated errors for empty and invalid input, nothing sent",
+      "pass": true,
+      "details": "kk, ru, en: 3 errors on empty submit in the right language, aria-invalid set, focus on first field; invalid email rejected; 0 requests to Formspree"
+    },
+    {
+      "id": "T-11",
+      "name": "Footer Privacy link works on all 9 pages and keeps the language",
+      "pass": true,
+      "details": "27 checks (9 pages x 3 languages): Privacy page opens in the same language"
+    },
+    {
+      "id": "T-15",
+      "name": "axe-core WCAG 2.1 A/AA + best practices: no violations; every image has translated alt text",
+      "pass": false,
+      "details": "24 issue(s): index (kk): label-content-name-mismatch [serious] x1 e.g. .logo; education (kk): heading-order [moderate] x1 e.g. h3[data-i18n=\"edu.kbtu.title\"]; education (kk): label-content-name-mismatch [serious] x1 e.g. .logo; learning (kk): heading-order [moderate] x1 e.g. h3[data-i18n=\"learn.calc1.title\"]; learning (kk): label-content-name-mismatch [serious] x1 e.g. .logo; projects (kk): label-content-name-mismatch [serious] x1 e.g. .logo; activities (kk): label-content-name-mismatch [serious] x1 e.g. .logo; plans (kk): label-content-name-mismatch [serious] x1 e.g. .logo; contact (kk): label-content-name-mismatch [serious] x1 e.g. .logo; privacy (kk): label-content-name-mismatch [serious] x1 e.g. .logo; 404 (kk): label-content-name-mismatch [serious] x1 e.g. .logo; index (ru): label-content-name-mismatch [serious] x1 e.g. .logo ..."
+    },
+    {
+      "id": "T-18",
+      "name": "kk.json blocked: page shows English and a notice instead of breaking",
+      "pass": true,
+      "details": "lang=\"en\", heading \"Hi, I'm Milana\", notice: \"The translation could not be loaded, so this page is shown in English.\""
+    }
+  ],
+  "consoleErrors": []
+}
